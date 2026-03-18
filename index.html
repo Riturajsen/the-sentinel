@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" x-data="sentinel()" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Sentinel — AI Web Security & SEO Auditing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: { 900: '#0a0a0f', 800: '#12121a', 700: '#1a1a2e' },
+            accent: { DEFAULT: '#00ff88', dark: '#00cc6a', glow: 'rgba(0,255,136,0.15)' },
+            cyber: { blue: '#00d4ff', purple: '#8b5cf6' }
+          },
+          fontFamily: { mono: ['JetBrains Mono', 'monospace'], sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans antialiased overflow-x-hidden">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 w-full z-50 bg-dark-900/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-5 h-5 text-accent"></i>
+        </div>
+        <span class="text-xl font-bold tracking-tight">The Sentinel</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+        <a href="#how" class="hover:text-accent transition">How It Works</a>
+        <a href="#pricing" class="hover:text-accent transition">Pricing</a>
+        <a href="#terminal" class="hover:text-accent transition">Live Status</a>
+        <a href="#contact" class="px-5 py-2 rounded-full bg-accent text-dark-900 font-semibold hover:bg-accent-dark transition">Get Started</a>
+      </div>
+      <button class="md:hidden text-gray-400" @click="mobileOpen = !mobileOpen">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div x-show="mobileOpen" x-transition class="md:hidden bg-dark-800 border-t border-white/5 px-6 py-4 space-y-3">
+      <a href="#how" class="block text-gray-300 hover:text-accent">How It Works</a>
+      <a href="#pricing" class="block text-gray-300 hover:text-accent">Pricing</a>
+      <a href="#terminal" class="block text-gray-300 hover:text-accent">Live Status</a>
+      <a href="#contact" class="block text-center px-5 py-2 rounded-full bg-accent text-dark-900 font-semibold">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative min-h-screen flex items-center justify-center pt-20">
+    <!-- Background effects -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="hero-glow"></div>
+      <div class="grid-bg"></div>
+    </div>
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm mb-8 animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        AI-Powered Security • Autonomous Audits
+      </div>
+      <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight mb-6 animate-slide-up">
+        Your <span class="text-gradient">24/7 Digital Guardian.</span><br>
+        Autonomous Audits.<br>
+        <span class="text-accent">Zero Human Error.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-slide-up delay-100">
+        The Sentinel continuously scans your web properties for security vulnerabilities and SEO issues — fixing problems before they cost you traffic, revenue, or trust.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-200">
+        <a href="#contact" class="px-8 py-4 rounded-full bg-accent text-dark-900 font-bold text-lg hover:bg-accent-dark hover:shadow-lg hover:shadow-accent/20 transition-all">
+          Start Free Audit
+        </a>
+        <a href="#terminal" class="px-8 py-4 rounded-full border border-white/10 text-gray-300 font-semibold hover:border-accent/30 hover:text-accent transition-all flex items-center justify-center gap-2">
+          <i data-lucide="terminal" class="w-5 h-5"></i> Watch Live
+        </a>
+      </div>
+      <!-- Stats -->
+      <div class="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto animate-fade-in delay-300">
+        <div>
+          <div class="text-3xl font-bold text-accent" x-text="auditCount.toLocaleString()">0</div>
+          <div class="text-xs text-gray-500 mt-1">Audits Performed</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-cyber-blue">99.9%</div>
+          <div class="text-xs text-gray-500 mt-1">Uptime SLA</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-cyber-purple">2.4s</div>
+          <div class="text-xs text-gray-500 mt-1">Avg Scan Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">How It <span class="text-accent">Works</span></h2>
+        <p class="text-gray-400 max-w-xl mx-auto">Three steps to complete protection. No dashboards to configure, no rules to write.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="step-card group">
+          <div class="step-number">01</div>
+          <div class="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition">
+            <i data-lucide="link" class="w-7 h-7 text-accent"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Connect</h3>
+          <p class="text-gray-400 leading-relaxed">Paste your URL. The Sentinel auto-discovers your tech stack, sitemap, and entry points in seconds.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="step-card group">
+          <div class="step-number">02</div>
+          <div class="w-14 h-14 rounded-2xl bg-cyber-blue/10 flex items-center justify-center mb-6 group-hover:bg-cyber-blue/20 transition">
+            <i data-lucide="scan-search" class="w-7 h-7 text-cyber-blue"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Scan</h3>
+          <p class="text-gray-400 leading-relaxed">AI agents crawl your site, running 200+ security checks and SEO audits simultaneously. No plugins, no agents to install.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="step-card group">
+          <div class="step-number">03</div>
+          <div class="w-14 h-14 rounded-2xl bg-cyber-purple/10 flex items-center justify-center mb-6 group-hover:bg-cyber-purple/20 transition">
+            <i data-lucide="file-bar-chart" class="w-7 h-7 text-cyber-purple"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Report</h3>
+          <p class="text-gray-400 leading-relaxed">Get a prioritized action report with severity scores, fix suggestions, and one-click remediation where possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-accent/[0.02] to-transparent"></div>
+    <div class="relative max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Simple <span class="text-accent">Pricing</span></h2>
+        <p class="text-gray-400">No hidden fees. Cancel anytime.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="text-sm font-semibold text-gray-400 mb-2">Starter</div>
+          <div class="flex items-baseline gap-1 mb-6">
+            <span class="text-5xl font-black">$49</span>
+            <span class="text-gray-500">/mo</span>
+          </div>
+          <div class="text-sm text-accent mb-6 font-medium">Weekly Scans</div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> Full security audit</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> SEO performance report</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> Email alerts</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> 1 website</li>
+          </ul>
+          <a href="#contact" class="block text-center py-3 rounded-full border border-white/10 text-gray-300 font-semibold hover:border-accent hover:text-accent transition">Get Started</a>
+        </div>
+        <!-- Pro -->
+        <div class="pricing-card featured">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-accent text-dark-900 text-xs font-bold rounded-full">POPULAR</div>
+          <div class="text-sm font-semibold text-gray-400 mb-2">Pro</div>
+          <div class="flex items-baseline gap-1 mb-6">
+            <span class="text-5xl font-black">$149</span>
+            <span class="text-gray-500">/mo</span>
+          </div>
+          <div class="text-sm text-accent mb-6 font-medium">Real-time Monitoring</div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> Continuous security monitoring</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> Real-time SEO tracking</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> SMS + Slack alerts</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> Up to 5 websites</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> API access</li>
+            <li class="flex items-center gap-3 text-gray-300"><i data-lucide="check" class="w-5 h-5 text-accent flex-shrink-0"></i> Priority support</li>
+          </ul>
+          <a href="#contact" class="block text-center py-3 rounded-full bg-accent text-dark-900 font-bold hover:bg-accent-dark transition">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINAL / LIVE STATUS -->
+  <section id="terminal" class="py-24 relative">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Live <span class="text-accent">Activity</span></h2>
+        <p class="text-gray-400">Watch The Sentinel work in real time.</p>
+      </div>
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+          </div>
+          <span class="text-xs text-gray-500 font-mono ml-4">sentinel-ai — live</span>
+        </div>
+        <div class="terminal-body font-mono text-sm" id="terminal-log">
+          <template x-for="(log, i) in logs" :key="i">
+            <div class="log-line" :class="log.type">
+              <span class="text-gray-600" x-text="log.time"></span>
+              <span :class="{
+                'text-accent': log.type === 'success',
+                'text-yellow-400': log.type === 'warn',
+                'text-cyber-blue': log.type === 'info',
+                'text-red-400': log.type === 'error'
+              }" x-text="log.prefix"></span>
+              <span class="text-gray-300" x-text="log.msg"></span>
+            </div>
+          </template>
+          <div class="log-line typing">
+            <span class="text-gray-600" x-text="currentTime"></span>
+            <span class="text-accent">SENTINEL</span>
+            <span class="text-gray-300 blink">_</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 text-center">
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-accent/10 border border-accent/20">
+          <i data-lucide="activity" class="w-5 h-5 text-accent animate-pulse"></i>
+          <span class="text-accent font-semibold"><span x-text="auditCount.toLocaleString()">0</span> audits completed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD CAPTURE / CONTACT -->
+  <section id="contact" class="py-24 relative">
+    <div class="max-w-2xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Ready to <span class="text-accent">Get Protected?</span></h2>
+      <p class="text-gray-400 mb-10">Drop your details below. We'll run a free audit and send you the results.</p>
+      <form @submit.prevent="submitLead()" class="space-y-4 text-left">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1.5">Name</label>
+            <input x-model="form.name" type="text" required placeholder="Jane Doe" class="input-field">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1.5">Email</label>
+            <input x-model="form.email" type="email" required placeholder="jane@company.com" class="input-field">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400 mb-1.5">Website URL</label>
+          <input x-model="form.website" type="url" required placeholder="https://yourwebsite.com" class="input-field">
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400 mb-1.5">Plan Interest</label>
+          <select x-model="form.plan" class="input-field">
+            <option value="starter">Starter — $49/mo</option>
+            <option value="pro">Pro — $149/mo</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-4 rounded-full bg-accent text-dark-900 font-bold text-lg hover:bg-accent-dark hover:shadow-lg hover:shadow-accent/20 transition-all" :disabled="submitting">
+          <span x-show="!submitting">Request Free Audit</span>
+          <span x-show="submitting" class="flex items-center justify-center gap-2">
+            <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Submitting...
+          </span>
+        </button>
+      </form>
+      <div x-show="submitted" x-transition class="mt-6 p-4 rounded-xl bg-accent/10 border border-accent/20 text-accent">
+        <i data-lucide="check-circle" class="w-5 h-5 inline mr-2"></i>
+        Got it! We'll be in touch within 24 hours.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-12">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-gray-500">
+        <i data-lucide="shield-check" class="w-5 h-5 text-accent"></i>
+        <span class="font-semibold">The Sentinel</span>
+        <span>·</span>
+        <span>© 2026</span>
+      </div>
+      <div class="flex gap-6 text-sm text-gray-500">
+        <a href="#" class="hover:text-accent transition">Privacy</a>
+        <a href="#" class="hover:text-accent transition">Terms</a>
+        <a href="#" class="hover:text-accent transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function sentinel() {
+      return {
+        mobileOpen: false,
+        auditCount: 0,
+        currentTime: '',
+        submitting: false,
+        submitted: false,
+        form: { name: '', email: '', website: '', plan: 'unsure' },
+        logs: [],
+
+        init() {
+          this.updateTime();
+          setInterval(() => this.updateTime(), 1000);
+          this.startSimulation();
+          lucide.createIcons();
+          // Animate audit counter
+          this.animateCount();
+        },
+
+        updateTime() {
+          const now = new Date();
+          this.currentTime = now.toLocaleTimeString('en-US', { hour12: false });
+        },
+
+        animateCount() {
+          const target = 12847;
+          const duration = 2000;
+          const start = performance.now();
+          const step = (ts) => {
+            const progress = Math.min((ts - start) / duration, 1);
+            this.auditCount = Math.floor(progress * target);
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        },
+
+        startSimulation() {
+          const messages = [
+            { type: 'info', prefix: 'SCAN', msg: 'Initiating vulnerability scan on target domain...' },
+            { type: 'info', prefix: 'CRAWL', msg: 'Discovered 847 pages via sitemap.xml' },
+            { type: 'success', prefix: 'SSL', msg: 'Certificate valid. Expires in 342 days.' },
+            { type: 'warn', prefix: 'SEO', msg: 'Missing meta description on /blog/post-42' },
+            { type: 'info', prefix: 'HEADERS', msg: 'HSTS header detected — max-age=31536000' },
+            { type: 'success', prefix: 'XSS', msg: 'No reflected XSS vectors found (200+ endpoints)' },
+            { type: 'warn', prefix: 'PERF', msg: 'LCP: 3.2s on mobile — consider lazy loading hero image' },
+            { type: 'info', prefix: 'DNS', msg: 'SPF & DMARC records properly configured' },
+            { type: 'success', prefix: 'SQL', msg: 'Parameterized queries verified — no injection risk' },
+            { type: 'error', prefix: '404', msg: 'Broken link: /old-pricing → returns 410 Gone' },
+            { type: 'info', prefix: 'CSP', msg: 'Content-Security-Policy enforced — no unsafe-inline' },
+            { type: 'success', prefix: 'SEO', msg: 'Structured data (JSON-LD) detected on 12 pages' },
+          ];
+
+          let idx = 0;
+          const addLog = () => {
+            if (idx >= messages.length) idx = 0;
+            const msg = messages[idx];
+            const now = new Date().toLocaleTimeString('en-US', { hour12: false });
+            this.logs.push({ ...msg, time: now });
+            if (this.logs.length > 15) this.logs.shift();
+            idx++;
+            // Random interval 2-5s
+            setTimeout(addLog, 2000 + Math.random() * 3000);
+          };
+          setTimeout(addLog, 1000);
+        },
+
+        async submitLead() {
+          this.submitting = true;
+          const lead = {
+            ...this.form,
+            timestamp: new Date().toISOString()
+          };
+
+          // Store to localStorage as fallback (file_system would be used server-side)
+          const leads = JSON.parse(localStorage.getItem('sentinel_leads') || '[]');
+          leads.push(lead);
+          localStorage.setItem('sentinel_leads', JSON.stringify(leads));
+
+          // Simulate API delay
+          await new Promise(r => setTimeout(r, 1500));
+          this.submitting = false;
+          this.submitted = true;
+          this.form = { name: '', email: '', website: '', plan: 'unsure' };
+
+          // Add to terminal log
+          const now = new Date().toLocaleTimeString('en-US', { hour12: false });
+          this.logs.push({
+            type: 'success',
+            prefix: 'LEAD',
+            msg: `New lead captured: ${lead.email}`,
+            time: now
+          });
+
+          setTimeout(() => this.submitted = false, 5000);
+        }
+      };
+    }
+  </script>
+</body>
+</html>
